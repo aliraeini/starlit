@@ -1,0 +1,46 @@
+{
+  "name": "starlit-core",
+  "version": "0.1.0",
+  "description": "Shared Astro + Starlight integrations for external content sync, static mounts, sub-path portability, Reveal.js slides, and manifest-driven strips.",
+  "type": "module",
+  "bin": {
+    "starlit-sync": "./src/syncContent.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.mjs"
+    },
+    "./content": {
+      "types": "./src/content.d.ts",
+      "default": "./src/content.mjs"
+    },
+    "./starlight": {
+      "types": "./src/starlight.d.ts",
+      "default": "./src/starlight.mjs"
+    },
+    "./sync": "./src/syncContent.mjs",
+    "./slides": {
+      "types": "./src/slides/index.d.ts",
+      "default": "./src/slides/index.mjs"
+    },
+    "./slides/pages/*": "./src/slides/pages/*",
+    "./viz": "./src/viz/manifest.ts"
+  },
+  "peerDependencies": {
+    "astro": "^5.0.0",
+    "@astrojs/starlight": "^0.37.0",
+    "astro-relative-links": "^0.4.2",
+    "rehype-mathjax": "^7.1.0",
+    "remark-math": "^6.0.0",
+    "reveal.js": "^5.2.0",
+    "solid-js": "^1.9.0"
+  },
+  "peerDependenciesMeta": {
+    "astro-relative-links": { "optional": true },
+    "rehype-mathjax": { "optional": true },
+    "remark-math": { "optional": true },
+    "reveal.js": { "optional": true },
+    "solid-js": { "optional": true }
+  }
+}
